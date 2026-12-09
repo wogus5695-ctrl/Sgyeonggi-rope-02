@@ -24,20 +24,20 @@ document.addEventListener('DOMContentLoaded', () => {
 // 사업자 프로필 데이터 분리 정의
 const businessProfiles = {
   default: {
-    companyName: "올케어",
-    ownerName: "김동명",
-    businessNumber: "224-77-00461",
-    phone: "010-8460-1530",
-    phoneHref: "tel:01084601530",
+    companyName: "올케어 서비스",
+    ownerName: "김재현",
+    businessNumber: "405-15-02677",
+    phone: "010-8189-6900",
+    phoneHref: "tel:01081896900",
     kakaoUrl: "http://pf.kakao.com/_LRmxfX"
   },
   gyeonggiZero: {
-    companyName: "경기제로도장방수",
+    companyName: "올케어 서비스",
     ownerName: "김재현",
     businessNumber: "405-15-02677",
-    phone: "010-4667-5568",
-    phoneHref: "tel:01046675568",
-    kakaoUrl: "http://pf.kakao.com/_xkhUfX"
+    phone: "010-8189-6900",
+    phoneHref: "tel:01081896900",
+    kakaoUrl: "http://pf.kakao.com/_LRmxfX"
   }
 };
 

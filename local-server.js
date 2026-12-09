@@ -168,20 +168,20 @@ function getRelatedTasks(currentTask) {
 // 사업자 프로필 데이터 분리 정의
 const businessProfiles = {
   default: {
-    companyName: "올케어",
-    ownerName: "김동명",
-    businessNumber: "224-77-00461",
-    phone: "010-8460-1530",
-    phoneHref: "tel:01084601530",
+    companyName: "올케어 서비스",
+    ownerName: "김재현",
+    businessNumber: "405-15-02677",
+    phone: "010-8189-6900",
+    phoneHref: "tel:01081896900",
     kakaoUrl: "http://pf.kakao.com/_LRmxfX"
   },
   gyeonggiZero: {
-    companyName: "경기제로도장방수",
+    companyName: "올케어 서비스",
     ownerName: "김재현",
     businessNumber: "405-15-02677",
-    phone: "010-4667-5568",
-    phoneHref: "tel:01046675568",
-    kakaoUrl: "http://pf.kakao.com/_xkhUfX"
+    phone: "010-8189-6900",
+    phoneHref: "tel:01081896900",
+    kakaoUrl: "http://pf.kakao.com/_LRmxfX"
   }
 };
 
@@ -871,7 +871,7 @@ const server = http.createServer((req, res) => {
 
       // ── 4b. 구조화 데이터(JSON-LD) 생성 및 치환 ────────────────────────────
       const schemaProfile = resolveBusinessProfileByRegion(region);
-      const schemaTelephone = schemaProfile.companyName === '경기제로도장방수' ? '010-4667-5568' : '010-8460-1530';
+      const schemaTelephone = schemaProfile.phone;
 
       const schemaJsonLDs = [
         {
@@ -1158,8 +1158,8 @@ const server = http.createServer((req, res) => {
       );
 
       // ── 16. 연락처 및 카카오톡 채널 동적 분기 ─────────────────────────────
-      html = html.replace(/href="tel:010-8460-1530"/g, `href="${profile.phoneHref}"`);
-      html = html.replace(/010-8460-1530/g, profile.phone);
+      html = html.replace(/href="tel:010-?8460-?1530"|href="tel:010-?8189-?6900"/g, `href="${profile.phoneHref}"`);
+      html = html.replace(/010-8460-1530|010-8189-6900/g, profile.phone);
       html = html.replace(/http:\/\/pf\.kakao\.com\/_LRmxfX/g, profile.kakaoUrl);
         } else {
           html = html.replace(/CANONICAL_PLACEHOLDER/g, 'https://www.rainguard.co.kr/');
@@ -1174,8 +1174,8 @@ const server = http.createServer((req, res) => {
           // 메인페이지 전용 상담문의 연락처 치환 (010-8189-6900)
           const mainPhone = '010-8189-6900';
           const mainPhoneHref = 'tel:01081896900';
-          html = html.replace(/href="tel:010-8460-1530"/g, `href="${mainPhoneHref}"`);
-          html = html.replace(/010-8460-1530/g, mainPhone);
+          html = html.replace(/href="tel:010-?8460-?1530"|href="tel:010-?8189-?6900"/g, `href="${mainPhoneHref}"`);
+          html = html.replace(/010-8460-1530|010-8189-6900/g, mainPhone);
         }
         res.writeHead(200, { 'Content-Type': contentType });
         res.end(html);
